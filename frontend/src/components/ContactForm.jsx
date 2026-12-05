@@ -24,7 +24,7 @@ export default function ContactForm() {
     // Support configured API endpoint (dev defaults to localhost:5001, production defaults to same-origin)
     const apiUrl = import.meta.env.VITE_API_URL !== undefined && import.meta.env.VITE_API_URL !== ''
       ? import.meta.env.VITE_API_URL
-      : (import.meta.env.DEV ? 'http://localhost:5001' : '');
+      : (import.meta.env.DEV ? 'http://localhost:5000' : '');
 
     // 5-second timeout to prevent hanging on offline server
     const controller = new AbortController();
@@ -51,8 +51,8 @@ export default function ContactForm() {
       const errorMsg = isAbort
         ? 'API server timed out. Please send directly via email below.'
         : isNetwork
-        ? 'Backend server is currently offline or unreachable.'
-        : error.message || 'Error sending message.';
+          ? 'Backend server is currently offline or unreachable.'
+          : error.message || 'Error sending message.';
 
       setState({
         type: 'error',
